@@ -14,7 +14,8 @@
     "db:sp:list": "node scripts/db-sp-test.js list",
     "db:sp:describe": "node scripts/db-sp-test.js describe",
     "db:sp:test": "node scripts/db-sp-test.js test",
-    "audit:columns": "node scripts/audit-route-column-references.js"
+    "audit:columns": "node scripts/audit-route-column-references.js",
+    "db:customer-measurements": "node scripts/create-customer-measurements.js"
   },
   "keywords": [],
   "author": "",

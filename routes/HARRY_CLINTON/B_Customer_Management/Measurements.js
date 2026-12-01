@@ -4,9 +4,11 @@ const { pool, poolConnect, sql } = require('../../../config/db_harry_clinton');
 
 const FIELDS = [
   'guest_name', 'product_name', 'unit',
-  'shirt_body_length', 'shirt_shoulder', 'shirt_sleeve_length', 'shirt_arm_loose', 'shirt_chest', 'shirt_waist', 'shirt_hip', 'shirt_collar', 'shirt_cuff',
-  'trouser_full_length', 'trouser_inseam', 'trouser_fly', 'trouser_u_round', 'trouser_waist', 'trouser_hip', 'trouser_thigh', 'trouser_knee', 'trouser_bottom',
-  'notes', 'isactive', 'isdeleted', 'rcu', 'luu',
+   'shirt_body_length', 'shirt_shoulder', 'shirt_sleeve_length', 'shirt_arm_loose', 'shirt_chest', 'shirt_waist', 'shirt_hip', 'shirt_collar', 'shirt_cuff',
+   'trouser_full_length', 'trouser_inseam', 'trouser_fly', 'trouser_u_round', 'trouser_waist', 'trouser_hip', 'trouser_thigh', 'trouser_knee', 'trouser_bottom',
+   'coat_length', 'coat_shoulder', 'coat_sleeve_length', 'coat_chest', 'coat_waist', 'coat_hip', 'coat_bicep', 'coat_cuff_opening', 'coat_across_back',
+   'waistcoat_front_length', 'waistcoat_back_length', 'waistcoat_shoulder', 'waistcoat_chest', 'waistcoat_waist', 'waistcoat_hip', 'waistcoat_armhole', 'waistcoat_neck_depth', 'waistcoat_across_back',
+   'notes', 'isactive', 'isdeleted', 'rcu', 'luu',
 ];
 const TEXT_FIELDS = new Set(FIELDS.filter((f) => !['isactive', 'isdeleted'].includes(f)));
 
