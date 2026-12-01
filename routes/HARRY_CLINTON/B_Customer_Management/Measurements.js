@@ -65,7 +65,10 @@ router.post('/', async (req, res) => {
       await request.query(`UPDATE dbo.tbl_customer_measurements SET ${sets.join(', ')} WHERE measurement_id = @measurement_id;`);
     } else {
       request.input('user_id', sql.VarChar(36), String(data.user_id));
-      const cols = ['user_id']; const vals = ['@user_id'];
+      // Generate the primary key explicitly so this route also works with
+      // earlier customer-measurements tables that were created without the
+      // DEFAULT NEWID() constraint.
+      const cols = ['measurement_id', 'user_id']; const vals = ['NEWID()', '@user_id'];
       FIELDS.filter((f) => f !== 'isdeleted' && f !== 'luu').forEach((f) => { if (apply(request, f, data[f])) { cols.push(f); vals.push(`@${f}`); } });
       await request.query(`INSERT INTO dbo.tbl_customer_measurements (${cols.join(', ')}) VALUES (${vals.join(', ')});`);
     }
