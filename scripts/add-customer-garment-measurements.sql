@@ -16,7 +16,10 @@ FETCH NEXT FROM measurement_cursor INTO @name;
 WHILE @@FETCH_STATUS = 0
 BEGIN
   IF COL_LENGTH('dbo.tbl_customer_measurements', @name) IS NULL
-    EXEC('ALTER TABLE dbo.tbl_customer_measurements ADD ' + QUOTENAME(@name) + ' VARCHAR(50) NULL;');
+  BEGIN
+    DECLARE @statement NVARCHAR(MAX) = N'ALTER TABLE dbo.tbl_customer_measurements ADD ' + QUOTENAME(@name) + N' VARCHAR(50) NULL;';
+    EXEC sys.sp_executesql @statement;
+  END
   FETCH NEXT FROM measurement_cursor INTO @name;
 END
 CLOSE measurement_cursor;
